@@ -2,11 +2,6 @@
 
 // TODO: adventurer's gear
 
-public class MundaneItemDefinition : ItemDefinition
-{
-    public new const string SectionName = "MundaneItems";
-}
-
 /// <summary>
 /// I.e. Artisan Tools ot Musical Instrument
 /// </summary>
@@ -15,7 +10,7 @@ public sealed class ToolCategoryDefinition : CatalogEntry
     public new const string SectionName = "ToolCategories";
 }
 
-public sealed class ToolDefinition : MundaneItemDefinition
+public sealed class ToolDefinition : ItemDefinition
 {
     public new const string SectionName = "Tools";
 
@@ -54,7 +49,7 @@ public sealed class ArmorCategoryDefinition : CatalogEntry
     public new const string SectionName = "ArmorCategories";
 }
 
-public sealed class ArmorDefinition : MundaneItemDefinition
+public sealed class ArmorDefinition : ItemDefinition
 {
     public new const string SectionName = "Armors";
 
@@ -101,7 +96,7 @@ public sealed class WeaponPropertyUsageDefinition
     public DiceRoll? AlternateRoll { get; set; }
 
 }
-public sealed class WeaponDefinition : MundaneItemDefinition
+public sealed class WeaponDefinition : ItemDefinition
 {
     public new const string SectionName = "Weapons";
 
@@ -129,11 +124,11 @@ public sealed class WeaponDefinition : MundaneItemDefinition
     }
 }
 
-public sealed class PoisonDefinition : MundaneItemDefinition
+public sealed class PoisonDefinition : ItemDefinition
 {
     public new const string SectionName = "Poisons";
 }
-public sealed class CreatureDefinition : MundaneItemDefinition
+public sealed class CreatureDefinition : ItemDefinition
 {
     public new const string SectionName = "Creatures";
 

@@ -1,0 +1,48 @@
+{
+    "Title": "Domain Model Documentation",
+    "DomainModel": {
+        "CatalogEntry": {
+            "Summary": "Base Record, it represents the core structure of all of the Entities present in a Compendium",
+            "Structure": {
+                "Id": "Guid id of an entity",
+                "Name": "Name of an entity, to be shown as a Label",
+                "Tag": "Identification tag of the entity, it is a unique composition of [compendium]:[category]:[entity]",
+                "Version": "Identifier of the version of this entry",
+                "Description": "Base description of the catalog entry, explaining what it is and what it does",
+                "Dependencies": "A list of dependencies, an entity could depend of another entity to be able to function"
+            }
+        },
+        "Categories":{
+            "Core": {
+                "AbilityDefinition": {
+                    "Summary": "Basically what makes the Character Stats, like for example Strength. Abilities are simple definitions, so no additional info are required to define one.",
+                    "DerivesFrom": "CatalogEntry",
+                    "Structure": {
+                        "Base": "CatalogEntry"
+                    }
+                },
+                "SkillDefinition": {
+                    "Summary": "A skill if what a Character can actually do or knows how to do with a certain Proficiency, like for example Athletics or Acrobatics",
+                    "DerivesFrom": "CatalogEntry",
+                    "Structure": {
+                        "Base": "CatalogEntry",
+                        "Attribute": "The Ability required to define a skill, each skill relies on an Ability Score of the Character to work, like Strength for Athletics"
+                    }
+                }
+            },
+            "Equipment": {
+                "ItemDefinition": {
+                    "Summary": "Base definition of an Item in the catalog, could be any item like Weapon, Armor, Magic Item, etc",
+                    "DerivesFrom": "CatalogEntry",
+                    "Structure": {
+                        "Base": "CatalogEntry",
+                        "Value": "Numerical value determining the actual cost of an item",
+                        "Weight": "Numerical value determining the Weight in the Inventory"
+                    }
+                }
+            }
+        }
+        
+    }
+    
+}

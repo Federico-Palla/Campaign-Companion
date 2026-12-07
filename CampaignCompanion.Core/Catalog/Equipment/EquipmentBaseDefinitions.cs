@@ -23,9 +23,9 @@ public class ItemDefinition : CatalogEntry
 {
     public new const string SectionName = "Items";
 
-    public required float Value { get; init; }
-    public required int Weight { get; init; }
-    public required string Type { get; init; }
+    public float Value { get; set; }
+    public int Weight { get; set; }
+    public string Type { get; set; } = string.Empty;
 
     public override bool Validate(out string errorMessage)
     {

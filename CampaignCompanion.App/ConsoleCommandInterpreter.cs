@@ -1,5 +1,7 @@
 ﻿using CampaignCompanion.Core;
 using CampaignCompanion.Core.Catalog;
+using CampaignCompanion.Core.Catalog.Equipment;
+using System.ComponentModel;
 using System.Reflection;
 using System.Text.Json;
 
@@ -95,8 +97,8 @@ namespace CampaignCompanion.App
                         
                         compendium.Add(ability);
                         break;
-                    case "--skill":
 
+                    case "--skill":
                         Console.WriteLine("===== Skill Definition Creation =====");
 
                         SkillDefinition skillDefinition = new SkillDefinition();
@@ -105,7 +107,7 @@ namespace CampaignCompanion.App
                         string skillAttributeTag = EnterStringValue("Attribute Tag");
                         if (!compendium.All().Any(c => c.Tag == skillAttributeTag))
                         {
-                            Console.Write("[Error] Tag {0} is not present, you need to define a suitable Attribute first new one.", skillAttributeTag);
+                            Console.Write("[Error] Tag {0} is not present, you need to define a suitable Attribute first.", skillAttributeTag);
                             return;
                         }
 
@@ -114,6 +116,28 @@ namespace CampaignCompanion.App
 
                         compendium.Add(skillDefinition);
                         break;
+                    case "--item":
+                        Console.WriteLine("===== Item Definition Creation =====");
+                        // add --item <compendium-tag>
+                        ItemDefinition item = new ItemDefinition();
+                        PopulateCatalogEntry(item, compendium, ItemDefinition.SectionName);
+
+                        double value = EnterNumericalValue("Value");
+                        int weight = (int)EnterNumericalValue("Weight");
+
+                        //item type
+                        string itemTypeTag = EnterStringValue("Type");
+                        if (!compendium.All().Any(c => c.Tag == itemTypeTag))
+                        {
+                            Console.Write("[Error] Tag {0} is not present, you need to define a suitable Item Type first.", itemTypeTag);
+                            return;
+                        }
+                        var actualType = compendium.FindByTag(itemTypeTag);
+                        if (actualType != null) item.Dependencies.TryAdd(actualType.Tag, actualType.Version);
+
+                        compendium.Add(item);
+                        break;
+
                     default : Console.WriteLine("[ERROR] Entity Type not supported."); break;
                 }
             }
@@ -424,6 +448,24 @@ namespace CampaignCompanion.App
                 {
                     Console.Write("\nYou need to enter a valid {0}: ", label);
                     value = Console.ReadLine() ?? "";
+                }
+            }
+
+            return value;
+        }
+
+        private static double EnterNumericalValue(string label, bool optional = false)
+        {
+            Console.Write("Enter {0}{1}: ", label, optional ? "(optional)" : "");
+            bool success = double.TryParse(Console.ReadLine(), out double value);
+            {
+                if (!optional)
+                {
+                    while (!success)
+                    {
+                        Console.Write("\nYou need to enter a valid {0}: ", label);
+                        success = double.TryParse(Console.ReadLine(), out value);
+                    }
                 }
             }
 
