@@ -3,10 +3,12 @@
 /// <summary>
 /// Defines a type of item in the Compendium, like Weapon or Tool
 /// </summary>
+/*
 public sealed class ItemTypeDefinition : CatalogEntry
 {
     public new const string SectionName = "Types";
 }
+*/
 
 /// <summary>
 /// Defines an item Rarity, like Common or Legendary
@@ -25,16 +27,17 @@ public class ItemDefinition : CatalogEntry
 
     public float Value { get; set; }
     public int Weight { get; set; }
-    public string Type { get; set; } = string.Empty;
+    //public string Type { get; set; } = string.Empty;
 
     public override bool Validate(out string errorMessage)
     {
         errorMessage = string.Empty;
-        if (!Dependencies.ContainsKey(Type))
+        /*if (!Dependencies.ContainsKey(Type))
         {
             errorMessage = $"Invalid Type: '{Type}' is not listed as a dependency.";
             return false;
         }
+        */
         if (Value < 0)
         {
             errorMessage = $"Invalid Value: '{Value}' is negative.";

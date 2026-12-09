@@ -12,7 +12,7 @@
                 "Dependencies": "A list of dependencies, an entity could depend of another entity to be able to function"
             }
         },
-        "Categories":{
+        "Categories": {
             "Core": {
                 "AbilityDefinition": {
                     "Summary": "Basically what makes the Character Stats, like for example Strength. Abilities are simple definitions, so no additional info are required to define one.",
@@ -28,6 +28,20 @@
                         "Base": "CatalogEntry",
                         "Attribute": "The Ability required to define a skill, each skill relies on an Ability Score of the Character to work, like Strength for Athletics"
                     }
+                },
+                "DamageTypeDefinition": {
+                    "Summary": "A damage type represents the type of damage that can be dealt. This definition covers all kinds of damage, for example Bludgeoning, Slashing, Piercing, Fire, Cold, Lightning, etc",
+                    "DerivesFrom": "CatalogEntry",
+                    "Structure": {
+                        "Base": "CatalogEntry"
+                    }
+                },
+                "WeaponMastery": {
+                    "Summary": "A weapon mastery allows martials to perform additional actions and abilities when they use their favourite weapons",
+                    "DerivesFrom": "CatalogEntry",
+                    "Structure": {
+                        "Base": "CatalogEntry"
+                    }
                 }
             },
             "Equipment": {
@@ -39,10 +53,198 @@
                         "Value": "Numerical value determining the actual cost of an item",
                         "Weight": "Numerical value determining the Weight in the Inventory"
                     }
+                },
+                "ToolDefinition": {
+                    "Summary": "A Tool is an item used by a character to perform a craft or a Skill, like for example a Lute to play music or Alchemist supplies to create potions",
+                    "DerivesFrom": "ItemDefinition",
+                    "Structure": {
+                        "Base": "ItemDefinition",
+                        "Category": "A tag of the Tool Category of this instrument",
+                        "Ability": "A tag of the Ability required to use this tool effectivelly",
+                        "Utilize": "Description of how to use this item and what kind of actions you can do with it",
+                        "CraftableItems": "List of item tags that you can craft with this tool, if you are proficient with it"
+                    }
+                },
+                "ArmorDefinition": {
+                    "Summary": "Armor is a piece of wearable Equipment designed to give a character more protection, like for example more AC. Note that an armor is a mundane item, to add elemental protection for example or other properties, it should be considered a magic item",
+                    "DerivesFrom": "ItemDefinition",
+                    "Structure": {
+                        "Base": "ItemDefinition",
+                        "Category": "A tag of the Armor Category of this equipment",
+                        "BaseArmorClass": "Each armor has a a base armor class value that is directly applied to the character",
+                        "AbilityModifiers": {
+                            "Summary": "A list of additional modifiers based on the ability scores of a character, if it is included in this list a character can add it's ability score to the total AC, within a max cap",
+                            "List": [
+                                {
+                                    "Ability": "A tag of the Ability affecting the CA",
+                                    "MaxCap": "Maximum value of the bonus, -1 if no cap"
+                                }
+                            ]
+                        },
+                        "AbilityRequirements": {
+                            "Summary": "A list of requirements to wear this armor",
+                            "List": [
+                                {
+                                    "Ability": "A tag of the Ability this armor requires to wear it",
+                                    "Value": "Numerical value that this character need to have in associated Ability in order to wear it"
+                                }
+                            ]
+                        },
+                        "SkillAdvantage": {
+                            "Summary": "Certain pieces of armor can give a character Advantage or Disadvantage in certain skills, even without being magical",
+                            "List": [
+                                {
+                                    "Skill": "A tag of the Skill this armor give advantage od disadvantage",
+                                    "AdvantageCondition": "Enum - {None, Advantage, Disadvantage}"
+                                }
+                            ]
+                        }
+                    }
+                },
+                "WeaponDefinition": {
+                    "Summary": "A weapon is a piece of wearable Equipment designed to give a character the ability to deal damage to a foe. Usually can be at close range or ranged weapons.",
+                    "DerivesFrom": "ItemDefinition",
+                    "Structure": {
+                        "Base": "ItemDefinition",
+                        "Category": "A tag of the Weapon Category of this equipment",
+                        "Damage": {
+                            "Summary": "A definition of the base damage roll this weapon uses to deal damage. Structure represents a Dice Roll (example roll 2d12)",
+                            "Structure": {
+                                "Size": "Size of the die used, enum",
+                                "Count": "Number of dice to roll"
+                            }
+                        },
+                        "DamageType": "A tag of the corresponding damage type of the weapon",
+                        "AbilityModifier": "A tag of the main ability used to calculate damage and chance to hit",
+                        "AbilityRequirements": {
+                            "Summary": "A list of requirements to use this weapon",
+                            "List": [
+                                {
+                                    "Ability": "A tag of the Ability this weapon requires to use it",
+                                    "Value": "Numerical value that this character need to have in associated Ability in order to use it"
+                                }
+                            ]
+                        },
+                        "Range": "Base range of the weapon, a meelee weapon usually is 5 ft",
+                        "WeaponProperties": "List of weapon properties appliable to the weapon",
+                        "WeaponMastery": "A tag of the associated weapon mastery"
+                    }
+                },
+                "ConsumableDefinition": {
+                    "Summary": "A consumable is an N time use item, each time giving a known effect. Once the item's uses are depleted, the item should be destroyed",
+                    "DerivesFrom": "ItemDefinition",
+                    "Structure": {
+                        "Base": "ItemDefinition",
+                        "Category": "A tag of the Consumable Category of this equipment",
+                        "Uses": "The number of uses of the item",
+                        "EffectDescription": "The description of the effect of using the item"
+                    }
+                },
+                "MagicalItemDefinition": {
+                    "Summary": "A magical item is an item ibueued with one or more magical properties.",
+                    "DerivesFrom": "ItemDefinition",
+                    "Structure": {
+                        "Base": "ItemDefinition",
+                        "Rarity": "Tag of the definition of item rarity of the object",
+                        "Attunement": "Does this item require attunement?",
+                        "AttunementRequirements": "A text description of the attunement requirements, like wether or not an item need to be attunede to a caster character",
+                        "Charges": "If this magical item has charges, this is the number of charges it has. -1 if none",
+                        "RechargeRule": "Text description of the rules to recharge the item, if any",
+                        "BaseItem": "Tag of the base mundane item enchanted",
+                        "MagicalPropertyList": {
+                            "Summary": "List of magical properties of the item",
+                            "List": [
+                                {
+                                    "Summary": "A magical Property is a collection of magical effects, each defined by it's own grade of complexity. Magical properties, even if the may repeat, are usually tailor made for each item, so no catalog entries are required",
+                                    "List": [
+                                        {
+                                            "Summary": "This template is for simple magical effects, just text explaining what this effect does, not requiring values to add to the character attributes when used",
+                                            "Structure": {
+                                                "Condition": "Sometimes a condition need to be met for a magical effect to be activated",
+                                                "Description": "Text description of the magical effect, like for example an item emanating light in a cone of 15 ft"
+                                            }
+                                        },
+                                        {
+                                            "Summary": "This template is for magical effects that apply a Bonus",
+                                            "Structure": {
+                                                "Condition": "Sometimes a condition need to be met for a magical effect to be activated",
+                                                "Kind": "What kind of bonus need to be applied? Enum - { AttackBonus, ArmorClassBonus, SavingThrowBonus, SkillBonus, AbilityScoreBonus, DamageBonus, DamageResistanceBonus }",
+                                                "Bonus": {
+                                                    "Summary": "A bonus is defined by a possible flat numeric bonus and/or a given number of dice. This dedinition covers all of cases, from adding 1d6 + 3 (1, D6, 3) to your damage to a flat +7 Hp (0,None,7). ",
+                                                    "Structure": {
+                                                        "FlatValue": "A flat number",
+                                                        "DiceRoll": {
+                                                            "Summary": "A definition of the base dice roll, same done for weapon damage.",
+                                                            "Structure": {
+                                                                "Size": "Size of the die used, enum",
+                                                                "Count": "Number of dice to roll"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "SavingThrowAbility": "Tag of the Ability affected, if Kind is saving throw",
+                                                "AbilityScore": "In case of ability score bonus, the tag of the affected ability",
+                                                "AbilityScoreMode": "Enum to define how to apply the Bonus: Set allows to overwrite the current ability score with a new one, Incremental just applies the bonus value to the current",
+                                                "DamageType": "in case of damage bonus, the type of damage of the bonus applied"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "EquipmentCategories": {
+                "ToolCategoryDefinition": {
+                    "Summary": "A tool category is a crassification of tools with the same domain of application, for example Artisan Tools or Musical Instruments",
+                    "DerivesFrom": "CatalogEntry",
+                    "Structure": {
+                        "Base": "CatalogEntry"
+                    }
+                },
+                "ArmorCategoryDefinition": {
+                    "Summary": "An armor category is a crassification of all the armor types present in the compendium, for example Light, Medium, Heavy and Shield",
+                    "DerivesFrom": "CatalogEntry",
+                    "Structure": {
+                        "Base": "CatalogEntry"
+                    }
+                },
+                "WeaponCategoryDefinition": {
+                    "Summary": "A weapon category is a crassification of all the weapon types present in the compendium, for example Martial and Simple",
+                    "DerivesFrom": "CatalogEntry",
+                    "Structure": {
+                        "Base": "CatalogEntry"
+                    }
+                },
+                "ConsumableCategoryDefinition": {
+                    "Summary": "A consumable category is a crassification of all the consumable items present in the compendium, for example Poisons and Explosives",
+                    "DerivesFrom": "CatalogEntry",
+                    "Structure": {
+                        "Base": "CatalogEntry"
+                    }
+                }
+            },
+            "EquipmentProperties": {
+                "ItemRarityDefinition": {
+                    "Summary": "Defines the kind of rarity an object, like Common or Legendary",
+                    "DerivesFrom": "CatalogEntry",
+                    "Structure": {
+                        "Base": "CatalogEntry"
+                    }
+                },
+                "WeaponPropertyDefinition": {
+                    "Summary": "Definition of a property of a weapon, like for example Versatie, Light or Ranged",
+                    "DerivesFrom": "CatalogEntry",
+                    "Structure": {
+                        "Base": "CatalogEntry",
+                        "AlternativeRange": "If the property has a range override, when used overrides curren range (normal/long range)",
+                        "AlternativeDamageRoll": "If the property can override the current dice roll for damage",
+                        "AlternativeAbility": "If this weapon allows to use another ability to calc damage and hit",
+                        "AlternativeDamageType": "If this weapon allows to use another damage type if the attack lands"
+                    }
                 }
             }
         }
-        
     }
-    
 }

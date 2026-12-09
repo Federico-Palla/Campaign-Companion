@@ -128,6 +128,8 @@ public sealed class PoisonDefinition : ItemDefinition
 {
     public new const string SectionName = "Poisons";
 }
+
+// per adesso tienilo fuori
 public sealed class CreatureDefinition : ItemDefinition
 {
     public new const string SectionName = "Creatures";
